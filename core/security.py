@@ -7,9 +7,9 @@ PERSONAL_EMAIL_DOMAINS = [
     "yahoo.com",
     "outlook.com",
     "hotmail.com",
+    "icloud.com",
     "rediffmail.com"
 ]
-
 
 def hash_password(password: str) -> str:
     password_bytes = password.encode("utf-8")
@@ -54,7 +54,14 @@ def validate_password_policy(password: str):
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Password must contain at least one special character"
         )
+def validate_personal_email(email: str):
+    domain = email.split("@")[-1].lower()
 
+    if domain not in PERSONAL_EMAIL_DOMAINS:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Personal email is required for individual account"
+        )
 
 def validate_business_email(email: str):
     domain = email.split("@")[-1].lower()

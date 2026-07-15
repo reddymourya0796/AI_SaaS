@@ -5,6 +5,8 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from routes.health import router as health_router
 from routes.version import router as version_router
+from routes.auth import router as auth_router
+from routes.tenants import router as tenant_router
 
 
 app = FastAPI(
@@ -60,6 +62,7 @@ async def version_check():
 app.include_router(health_router)
 app.include_router(version_router)
 app.include_router(auth_router)
+app.include_router(tenant_router)
 
 
 # Startup Event

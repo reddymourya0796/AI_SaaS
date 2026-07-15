@@ -19,6 +19,7 @@ class OTPVerification(Base):
         String(255),
         nullable=False
     )
+    # otp_hash = Column(String(255), nullable=False)
 
     purpose = Column(
         String(50),
